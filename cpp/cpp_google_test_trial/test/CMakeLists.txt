@@ -5,7 +5,7 @@ set(TESTNAME "FibonacciUnitTest")
 add_executable(${TESTNAME} main_test.cpp
   fibonacci_test.cpp)
 
-# target_include_directories(${TESTNAME} 
+# target_include_directories(${TESTNAME}
 #   PUBLIC "../src")
 
 target_link_libraries(${TESTNAME} gtest_main fibonacci)

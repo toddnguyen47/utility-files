@@ -11,7 +11,7 @@ if (WIN32)
   set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/test")
 endif()
 
-project(GoogleTestTrial 
+project(GoogleTestTrial
   VERSION 1.0
   DESCRIPTION "Trying out Google Test")
 

@@ -17,7 +17,9 @@ class StateTest(unittest.TestCase):
 
     def test_red_to_green(self):
         self.assertEqual(self.green_state_, self.red_state_.get_next_state())
-        self.assertEqual(self.green_state_.to_string(), self.red_state_.get_next_state().to_string())
+        self.assertEqual(
+            self.green_state_.to_string(), self.red_state_.get_next_state().to_string()
+        )
 
     def test_yellow_idle(self):
         start_time = time.time()
@@ -26,9 +28,9 @@ class StateTest(unittest.TestCase):
         self.assertAlmostEqual(
             end_time - start_time,
             self.yellow_state_.DELAY_TO_NEXT_STATE_SECONDS_,
-            delta=0.5
+            delta=0.5,
         )
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

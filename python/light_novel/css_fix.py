@@ -1,4 +1,5 @@
 """Fix CSS"""
+
 import re
 from pathlib import Path
 

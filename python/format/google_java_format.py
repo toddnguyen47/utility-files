@@ -114,7 +114,7 @@ class Main:  # pylint: disable=too-few-public-methods
                 "--ws-from",
                 "space",
                 "--comment-char",
-                '*',
+                "*",
                 "--num-spaces",
                 "2",
                 "--",

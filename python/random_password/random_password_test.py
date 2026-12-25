@@ -28,8 +28,9 @@ def test_password_has_one_uppercase(random_password):
     list1 = random_password.current_random_password_list
     assert len(list1) > 0
     assert any(x.isupper() for x in list1)
-    assert random_password._password_length - \
-        1 == len(random_password._index_to_replace)
+    assert random_password._password_length - 1 == len(
+        random_password._index_to_replace
+    )
 
 
 def test_password_has_two_numbers(random_password):
@@ -40,7 +41,9 @@ def test_password_has_two_numbers(random_password):
     assert len(list1) > 0
     assert 2 == sum(1 for x in list1 if x.isdigit())
     assert any(x.isdigit() for x in list1)
-    assert random_password._password_length - 3 == len(random_password._index_to_replace)
+    assert random_password._password_length - 3 == len(
+        random_password._index_to_replace
+    )
 
 
 def test_password_has_two_special_chars(random_password):
@@ -52,10 +55,15 @@ def test_password_has_two_special_chars(random_password):
     list1 = random_password.current_random_password_list
     assert len(list1) > 0
     assert 2 == sum(
-        1 for x in list1 if x in random_password.SpecialCharsReplacement()._special_chars_tuple)
+        1
+        for x in list1
+        if x in random_password.SpecialCharsReplacement()._special_chars_tuple
+    )
     assert 2 == sum(1 for x in list1 if x.isdigit())
     assert any(x.isdigit() for x in list1)
-    assert random_password._password_length - 5 == len(random_password._index_to_replace)
+    assert random_password._password_length - 5 == len(
+        random_password._index_to_replace
+    )
 
 
 def test_five_replacements(random_password):
@@ -67,7 +75,12 @@ def test_five_replacements(random_password):
     list1 = random_password.current_random_password_list
     assert len(list1) > 0
     assert 2 == sum(
-        1 for x in list1 if x in random_password.SpecialCharsReplacement()._special_chars_tuple)
+        1
+        for x in list1
+        if x in random_password.SpecialCharsReplacement()._special_chars_tuple
+    )
     assert 2 == sum(1 for x in list1 if x.isdigit())
     assert any(x.isdigit() for x in list1)
-    assert random_password._password_length - 5 == len(random_password._index_to_replace)
+    assert random_password._password_length - 5 == len(
+        random_password._index_to_replace
+    )

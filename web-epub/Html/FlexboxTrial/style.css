@@ -15,7 +15,7 @@ body {
   height: 500rem;
   background-color: aquamarine;
 
-  /* Define the flow direction and if we allow the items to swap 
+  /* Define the flow direction and if we allow the items to swap
    * Remember, this is the same as
    * flex-direction: row;
    * flex-wrap: wrap;

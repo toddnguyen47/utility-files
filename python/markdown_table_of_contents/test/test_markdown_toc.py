@@ -7,6 +7,7 @@ class TestMarkdownToc(unittest.TestCase):
     Unit test class. Run with the following command:
     `python -m unittest discover ./test/`
     """
+
     def setUp(self) -> None:
         self.filepath = "test.md"
         self.markdown_toc_obj = markdown_toc.MarkdownToc(self.filepath)
@@ -31,24 +32,37 @@ class TestMarkdownToc(unittest.TestCase):
         self.assertFalse(self.markdown_toc_obj.does_line_start_with_pound())
 
     def test_convert_to_href(self):
-        self.markdown_toc_obj.cur_line = "# Eclipse C/C++ Unit Test Launch Configuration"
-        self.assertEqual("(#eclipse-cc-unit-test-launch-configuration)",
-                         self.markdown_toc_obj.convert_curline_to_href())
+        self.markdown_toc_obj.cur_line = (
+            "# Eclipse C/C++ Unit Test Launch Configuration"
+        )
+        self.assertEqual(
+            "(#eclipse-cc-unit-test-launch-configuration)",
+            self.markdown_toc_obj.convert_curline_to_href(),
+        )
         self.markdown_toc_obj.cur_line = "## References"
-        self.assertEqual("(#references)",
-                         self.markdown_toc_obj.convert_curline_to_href())
+        self.assertEqual(
+            "(#references)", self.markdown_toc_obj.convert_curline_to_href()
+        )
 
     def test_convert_to_toc(self):
         self.markdown_toc_obj.cur_line = "# References"
-        self.assertEqual("- [References](#references)", self.markdown_toc_obj.convert_to_toc())
-        self.markdown_toc_obj.cur_line = "# Eclipse C/C++ Unit Test Launch Configuration"
+        self.assertEqual(
+            "- [References](#references)", self.markdown_toc_obj.convert_to_toc()
+        )
+        self.markdown_toc_obj.cur_line = (
+            "# Eclipse C/C++ Unit Test Launch Configuration"
+        )
         self.assertEqual(
             "- [Eclipse C/C++ Unit Test Launch Configuration](#eclipse-cc-unit-test-launch-configuration)",
-            self.markdown_toc_obj.convert_to_toc())
-        self.markdown_toc_obj.cur_line = "## Eclipse C/C++ Unit Test Launch Configuration"
+            self.markdown_toc_obj.convert_to_toc(),
+        )
+        self.markdown_toc_obj.cur_line = (
+            "## Eclipse C/C++ Unit Test Launch Configuration"
+        )
         self.assertEqual(
             "    - [Eclipse C/C++ Unit Test Launch Configuration](#eclipse-cc-unit-test-launch-configuration)",
-            self.markdown_toc_obj.convert_to_toc())
+            self.markdown_toc_obj.convert_to_toc(),
+        )
 
     def test_get_hashtag_count(self):
         self.markdown_toc_obj.cur_line = "# References"
@@ -65,4 +79,3 @@ class TestMarkdownToc(unittest.TestCase):
         self.assertEqual("    ", self.markdown_toc_obj.get_prefix_whitespace())
         self.markdown_toc_obj.cur_line = "### References"
         self.assertEqual("        ", self.markdown_toc_obj.get_prefix_whitespace())
-

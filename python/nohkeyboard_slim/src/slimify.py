@@ -5,7 +5,7 @@ from typing import Tuple
 
 class Slimify:
     def __init__(self):
-        self._json_file_, self.percent_shrink_  = self._read_config_json()
+        self._json_file_, self.percent_shrink_ = self._read_config_json()
         self.output_file_ = "keyboard_output.json"
         self.starting_id_ = 0
 
@@ -27,8 +27,9 @@ class Slimify:
         self.output()
 
     def sort_key_data(self):
-        self.data_["Elements"].sort(key=lambda elem: (
-            elem["Boundaries"][0]["Y"], elem["Boundaries"][0]["X"]))
+        self.data_["Elements"].sort(
+            key=lambda elem: (elem["Boundaries"][0]["Y"], elem["Boundaries"][0]["X"])
+        )
 
     def set_data(self):
         self._read_json()
@@ -80,7 +81,8 @@ class Slimify:
 
     def _change_amount(self, key: str):
         self.data_[key] = self.round_to_nearest_integer(
-            self.data_[key] * self.percent_shrink_)
+            self.data_[key] * self.percent_shrink_
+        )
 
     def _set_each_key_x_y_size(self):
         # Now all the data should already be sorted, first by y values, then by x values
@@ -117,9 +119,11 @@ class Slimify:
 
     def _set_coords_diff(self):
         self._coords.diff_x = self.round_to_nearest_integer(
-            (self._coords.bot_right_x - self._coords.top_left_x) * self.percent_shrink_)
+            (self._coords.bot_right_x - self._coords.top_left_x) * self.percent_shrink_
+        )
         self._coords.diff_y = self.round_to_nearest_integer(
-            (self._coords.bot_right_y - self._coords.top_left_y) * self.percent_shrink_)
+            (self._coords.bot_right_y - self._coords.top_left_y) * self.percent_shrink_
+        )
 
     def _set_cur_coords(self, boundary):
         self._coords.top_left_x = boundary[0]["X"]
@@ -147,7 +151,9 @@ class Slimify:
         self._coords.top_left_x = self._prev_coords.x_after_changed + 1
         self._coords.bot_right_x = self._coords.top_left_x + self._coords.diff_x
         self._prev_coords.x_after_changed = self._coords.bot_right_x
-        self._coords.top_left_y = self._prev_coords.y_after_changed - self._coords.diff_y
+        self._coords.top_left_y = (
+            self._prev_coords.y_after_changed - self._coords.diff_y
+        )
         self._coords.bot_right_y = self._prev_coords.y_after_changed
 
     def _handle_new_row(self):
@@ -166,7 +172,9 @@ class Slimify:
 
 
 if __name__ == "__main__":
-    print("DISCLAIMER: This script will only work if the rows are horizontally straight.")
+    print(
+        "DISCLAIMER: This script will only work if the rows are horizontally straight."
+    )
 
     slimify = Slimify()
     slimify.execute()

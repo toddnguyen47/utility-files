@@ -5,8 +5,9 @@ import argparse
 
 def convert(input_str: str) -> str:
     color_list = input_str.split(",")
-    color_hex = '#{:02x}{:02x}{:02x}'.format(
-        int(color_list[0]), int(color_list[1]), int(color_list[2]))
+    color_hex = "#{:02x}{:02x}{:02x}".format(
+        int(color_list[0]), int(color_list[1]), int(color_list[2])
+    )
     return color_hex
 
 
@@ -24,18 +25,22 @@ def get_input_argument_parser() -> argparse.ArgumentParser:
         + "quotation marks are required to separate the RGB colors! You can also optionally supply "
         + "a delimiter string, which will default to a SPACE if not supplied."
         + "\nExample usage:\n"
-        + "$ python3 convert_rgb_to_hex.py \"255, 255, 255\" \"252, 186, 3\" \"57, 179, 98\"\n"
+        + '$ python3 convert_rgb_to_hex.py "255, 255, 255" "252, 186, 3" "57, 179, 98"\n'
         + "\n"
         + "Sample output:\n"
         + "#ffffff #fcba03 #39b362",
-        formatter_class=argparse.RawDescriptionHelpFormatter
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
 
     parser.add_argument(
-        "RGB_colors", help="RGB colors wrapped in quotation quotes", type=str, nargs='+')
+        "RGB_colors", help="RGB colors wrapped in quotation quotes", type=str, nargs="+"
+    )
 
-    parser.add_argument("--delimiter", default=" ",
-                        help="An optional delimiter for the output string. Defaults to SPACE.")
+    parser.add_argument(
+        "--delimiter",
+        default=" ",
+        help="An optional delimiter for the output string. Defaults to SPACE.",
+    )
 
     return parser
 

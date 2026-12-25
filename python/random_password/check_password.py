@@ -15,7 +15,9 @@ def hash_password(password: str):
 
 def check_password(hashed_password, user_password):
     password, salt = hashed_password.split(":")
-    return password == hashlib.sha256(salt.encode() + user_password.encode()).hexdigest()
+    return (
+        password == hashlib.sha256(salt.encode() + user_password.encode()).hexdigest()
+    )
 
 
 def handle_hash_password():
@@ -35,18 +37,19 @@ def handle_check_password():
     with open(hashed_password_file, "r") as file:
         hashed_password = file.read()
     if hashed_password.strip() == "":
-        raise RuntimeError("`{}` file is empty or nonexistent".format(hashed_password_file))
+        raise RuntimeError(
+            "`{}` file is empty or nonexistent".format(hashed_password_file)
+        )
     user_input = input("Please enter a password: ")
 
     if check_password(hashed_password, user_input):
-        print('You entered the right password')
+        print("You entered the right password")
     else:
-        print('ERROR: I am sorry but the password does not match')
+        print("ERROR: I am sorry but the password does not match")
 
 
 # Create argparse
-parser = argparse.ArgumentParser(
-    description="Hash password or check hashed password")
+parser = argparse.ArgumentParser(description="Hash password or check hashed password")
 
 # Create subparsers
 subparsers = parser.add_subparsers(title="Valid commands", dest="command_name")

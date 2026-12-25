@@ -16,8 +16,11 @@ if __name__ == "__main__":
 
     while True:
         start_time = time.time()
-        print("[{0}] Current State: {1}".format(
-            datetime.datetime.now().ctime(), current_state.to_string()))
+        print(
+            "[{0}] Current State: {1}".format(
+                datetime.datetime.now().ctime(), current_state.to_string()
+            )
+        )
         while (time.time() - start_time) < current_state.DELAY_TO_NEXT_STATE_SECONDS_:
             current_state.execute()
             time.sleep(0.5)

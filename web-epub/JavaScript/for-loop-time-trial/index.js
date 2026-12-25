@@ -11,7 +11,7 @@ for (let i = 0; i < iterations; i++) {
 /**
  * Get the average of the array
  * Ref: https://stackoverflow.com/a/41452260/6323360
- * @param {Array} arrInput 
+ * @param {Array} arrInput
  * @returns {Number}
  */
 function average(arrInput) {

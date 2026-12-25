@@ -2,7 +2,7 @@
 class Preprocessinator
 
   attr_reader :preprocess_file_proc
-  
+
   constructor :preprocessinator_helper, :preprocessinator_includes_handler, :preprocessinator_file_handler, :task_invoker, :file_path_utils, :yaml_wrapper, :project_config_manager
 
 
@@ -28,7 +28,7 @@ class Preprocessinator
     @task_invoker.invoke_test_mocks(mocks_list)
 
     @preprocessinator_helper.preprocess_test_file(test, @preprocess_file_proc)
-    
+
     return mocks_list
   end
 

@@ -48,4 +48,3 @@ RUN adduser -D jenkins-docker && \
 
 # Final command!
 CMD ["/bin/bash"]
-

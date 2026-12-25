@@ -11,134 +11,66 @@ def slimify_object():
                 "__type": "KeyboardKey",
                 "Id": 0,
                 "Boundaries": [
-                    {
-                        "X": 9,
-                        "Y": 53
-                    },
-                    {
-                        "X": 76,
-                        "Y": 53
-                    },
-                    {
-                        "X": 76,
-                        "Y": 96
-                    },
-                    {
-                        "X": 9,
-                        "Y": 96
-                    }
+                    {"X": 9, "Y": 53},
+                    {"X": 76, "Y": 53},
+                    {"X": 76, "Y": 96},
+                    {"X": 9, "Y": 96},
                 ],
-                "KeyCodes": [
-                    9
-                ],
+                "KeyCodes": [9],
                 "Text": "Tab",
-                "TextPosition": {
-                    "X": 42,
-                    "Y": 74
-                },
+                "TextPosition": {"X": 42, "Y": 74},
                 "ChangeOnCaps": True,
-                "ShiftText": "TAB"
+                "ShiftText": "TAB",
             },
             {
                 "__type": "KeyboardKey",
                 "Id": 12,
                 "Boundaries": [
-                    {
-                        "X": 77,
-                        "Y": 53
-                    },
-                    {
-                        "X": 120,
-                        "Y": 53
-                    },
-                    {
-                        "X": 120,
-                        "Y": 96
-                    },
-                    {
-                        "X": 77,
-                        "Y": 96
-                    }
+                    {"X": 77, "Y": 53},
+                    {"X": 120, "Y": 53},
+                    {"X": 120, "Y": 96},
+                    {"X": 77, "Y": 96},
                 ],
-                "KeyCodes": [
-                    81
-                ],
+                "KeyCodes": [81],
                 "Text": "q",
-                "TextPosition": {
-                    "X": 98,
-                    "Y": 74
-                },
+                "TextPosition": {"X": 98, "Y": 74},
                 "ChangeOnCaps": True,
-                "ShiftText": "Q"
+                "ShiftText": "Q",
             },
             {
                 "__type": "KeyboardKey",
                 "Id": 34,
                 "Boundaries": [
-                    {
-                        "X": 9,
-                        "Y": 9
-                    },
-                    {
-                        "X": 52,
-                        "Y": 9
-                    },
-                    {
-                        "X": 52,
-                        "Y": 52
-                    },
-                    {
-                        "X": 9,
-                        "Y": 52
-                    }
+                    {"X": 9, "Y": 9},
+                    {"X": 52, "Y": 9},
+                    {"X": 52, "Y": 52},
+                    {"X": 9, "Y": 52},
                 ],
-                "KeyCodes": [
-                    192
-                ],
+                "KeyCodes": [192],
                 "Text": "`",
-                "TextPosition": {
-                    "X": 30,
-                    "Y": 30
-                },
+                "TextPosition": {"X": 30, "Y": 30},
                 "ChangeOnCaps": False,
-                "ShiftText": "~"
+                "ShiftText": "~",
             },
             {
                 "__type": "KeyboardKey",
                 "Id": 2,
                 "Boundaries": [
-                    {
-                        "X": 53,
-                        "Y": 9
-                    },
-                    {
-                        "X": 96,
-                        "Y": 9
-                    },
-                    {
-                        "X": 96,
-                        "Y": 52
-                    },
-                    {
-                        "X": 53,
-                        "Y": 52
-                    }
+                    {"X": 53, "Y": 9},
+                    {"X": 96, "Y": 9},
+                    {"X": 96, "Y": 52},
+                    {"X": 53, "Y": 52},
                 ],
-                "KeyCodes": [
-                    49
-                ],
+                "KeyCodes": [49],
                 "Text": "1",
-                "TextPosition": {
-                    "X": 74,
-                    "Y": 30
-                },
+                "TextPosition": {"X": 74, "Y": 30},
                 "ChangeOnCaps": False,
-                "ShiftText": "!"
+                "ShiftText": "!",
             },
         ],
         "Height": 237,
         "Version": 2,
-        "Width": 380
+        "Width": 380,
     }
     yield slimify
 
@@ -167,30 +99,22 @@ class TestSlimify:
         slimify_object.slim_x_y_values()
 
         # '`' key
-        assert slimify_object.data_[
-            "Elements"][0]["Boundaries"][0]["X"] == 9
-        assert slimify_object.data_[
-            "Elements"][0]["Boundaries"][0]["Y"] == 9
+        assert slimify_object.data_["Elements"][0]["Boundaries"][0]["X"] == 9
+        assert slimify_object.data_["Elements"][0]["Boundaries"][0]["Y"] == 9
 
         # '1' key
         # 32 = 43 * 0.75
-        assert slimify_object.data_[
-            "Elements"][1]["Boundaries"][0]["X"] == 9 + 32 + 1
-        assert slimify_object.data_[
-            "Elements"][1]["Boundaries"][0]["Y"] == 9
+        assert slimify_object.data_["Elements"][1]["Boundaries"][0]["X"] == 9 + 32 + 1
+        assert slimify_object.data_["Elements"][1]["Boundaries"][0]["Y"] == 9
 
         # 'Tab' key
-        assert slimify_object.data_[
-            "Elements"][2]["Boundaries"][0]["X"] == 9
-        assert slimify_object.data_[
-            "Elements"][2]["Boundaries"][0]["Y"] == 9 + 32 + 1
+        assert slimify_object.data_["Elements"][2]["Boundaries"][0]["X"] == 9
+        assert slimify_object.data_["Elements"][2]["Boundaries"][0]["Y"] == 9 + 32 + 1
 
         # 'Q' key
         # Tab size is 76 - 9 = 67, 67 * 0.75 = 50
-        assert slimify_object.data_[
-            "Elements"][3]["Boundaries"][0]["X"] == 9 + 50 + 1
-        assert slimify_object.data_[
-            "Elements"][3]["Boundaries"][0]["Y"] == 9 + 32 + 1
+        assert slimify_object.data_["Elements"][3]["Boundaries"][0]["X"] == 9 + 50 + 1
+        assert slimify_object.data_["Elements"][3]["Boundaries"][0]["Y"] == 9 + 32 + 1
 
     def test_text_after_slimming(self, slimify_object):
         slimify_object.sort_key_data()
@@ -213,6 +137,10 @@ class TestSlimify:
         old_height = slimify_object.data_["Height"]
         slimify_object.slim_x_y_values()
         assert slimify_object.data_["Width"] == slimify_object.round_to_nearest_integer(
-            old_width * slimify_object.percent_shrink_)
-        assert slimify_object.data_["Height"] == slimify_object.round_to_nearest_integer(
-            old_height * slimify_object.percent_shrink_)
+            old_width * slimify_object.percent_shrink_
+        )
+        assert slimify_object.data_[
+            "Height"
+        ] == slimify_object.round_to_nearest_integer(
+            old_height * slimify_object.percent_shrink_
+        )
