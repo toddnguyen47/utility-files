@@ -20,7 +20,7 @@ class Config:
     extension: str
 
 
-class Main: # pylint: disable=too-few-public-methods
+class Main:  # pylint: disable=too-few-public-methods
     """Main class"""
 
     _re_multiple_spaces = re.compile(" +")

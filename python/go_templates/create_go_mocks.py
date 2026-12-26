@@ -1,4 +1,5 @@
 """create go mocks"""
+
 import argparse
 
 

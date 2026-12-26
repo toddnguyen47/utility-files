@@ -7,4 +7,3 @@ _EXTENSION=".txt"
 _NUM_LINES="5000"
 
 split -da 4 -l "${_NUM_LINES}" "${_INPUT_FILE}${_EXTENSION}" "${_INPUT_FILE}"-part --additional-suffix=".log"
-
