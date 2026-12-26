@@ -96,4 +96,3 @@ apps/CMakeFiles/MainApp.dir/clean:
 apps/CMakeFiles/MainApp.dir/depend:
 	cd /media/LinuxData/todd/usr/Github/PersonalUtilityFiles/utility-files/Cpp/cliutilsCMake && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /media/LinuxData/todd/usr/Github/PersonalUtilityFiles/utility-files/Cpp/cliutilsCMake /media/LinuxData/todd/usr/Github/PersonalUtilityFiles/utility-files/Cpp/cliutilsCMake/apps /media/LinuxData/todd/usr/Github/PersonalUtilityFiles/utility-files/Cpp/cliutilsCMake /media/LinuxData/todd/usr/Github/PersonalUtilityFiles/utility-files/Cpp/cliutilsCMake/apps /media/LinuxData/todd/usr/Github/PersonalUtilityFiles/utility-files/Cpp/cliutilsCMake/apps/CMakeFiles/MainApp.dir/DependInfo.cmake --color=$(COLOR)
 .PHONY : apps/CMakeFiles/MainApp.dir/depend
-

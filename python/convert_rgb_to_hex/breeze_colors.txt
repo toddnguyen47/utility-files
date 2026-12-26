@@ -45,4 +45,3 @@ Color=252,252,252
 
 [Color7Intense]
 Color=255,255,255
-

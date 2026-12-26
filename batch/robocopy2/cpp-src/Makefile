@@ -11,7 +11,7 @@ OBJECTS = $(patsubst $(SOURCEDIR)/%.cpp, $(BUILDDIR)/%.o, $(SOURCES))
 # Ref: https://stackoverflow.com/q/16924333
 all : $(EXECUTABLE)
 
-dir : 
+dir :
 	mkdir -p $(BUILDDIR)
 
 # Ref: https://www.gnu.org/software/make/manual/make.html#Automatic-Variables-1ss

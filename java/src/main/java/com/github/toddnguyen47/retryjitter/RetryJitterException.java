@@ -7,4 +7,8 @@ public class RetryJitterException extends Exception {
   public RetryJitterException(final String msg) {
     super(msg);
   }
+
+  public RetryJitterException(final String msg, final Throwable cause) {
+    super(msg, cause);
+  }
 }

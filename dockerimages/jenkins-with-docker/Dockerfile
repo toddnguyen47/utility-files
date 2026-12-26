@@ -25,4 +25,3 @@ RUN groupadd -g ${DOCKER_GROUP_ID} docker \
   && gpasswd -a jenkins dialout
 # Run the image as the `jenkins` user
 USER jenkins
-

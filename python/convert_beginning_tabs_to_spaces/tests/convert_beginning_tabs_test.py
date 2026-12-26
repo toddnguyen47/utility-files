@@ -43,13 +43,34 @@ def test_given_excess_whitespace_on_right_when_converting_then_remove_excess_whi
 @pytest.mark.parametrize(
     "input, expected",
     [
-        ("        Hello 	there	World		   ", "        Hello 	there	World"),
-        (" 		Hello 	there	World		   ", "        Hello 	there	World"),
-        ("  		Hello 	there	World		   ", "        Hello 	there	World"),
-        ("   		Hello 	there	World		   ", "        Hello 	there	World"),
-        ("	 	Hello 	there	World		   ", "        Hello 	there	World"),
-        ("	  	Hello 	there	World		   ", "        Hello 	there	World"),
-        ("	   	Hello 	there	World		   ", "        Hello 	there	World"),
+        (
+            "        Hello 	there	World		   ",
+            "        Hello 	there	World",
+        ),
+        (
+            " 		Hello 	there	World		   ",
+            "        Hello 	there	World",
+        ),
+        (
+            "  		Hello 	there	World		   ",
+            "        Hello 	there	World",
+        ),
+        (
+            "   		Hello 	there	World		   ",
+            "        Hello 	there	World",
+        ),
+        (
+            "	 	Hello 	there	World		   ",
+            "        Hello 	there	World",
+        ),
+        (
+            "	  	Hello 	there	World		   ",
+            "        Hello 	there	World",
+        ),
+        (
+            "	   	Hello 	there	World		   ",
+            "        Hello 	there	World",
+        ),
     ],
 )
 def test_given_space_tabs_combination_when_converting_with_4_spaces_per_tab_then_convert_correctly(
@@ -62,13 +83,34 @@ def test_given_space_tabs_combination_when_converting_with_4_spaces_per_tab_then
 @pytest.mark.parametrize(
     "input, expected",
     [
-        ("        Hello 	there	World		   ", "        Hello 	there	World"),
-        (" 		Hello 	there	World		   ", "    Hello 	there	World"),
-        ("  		Hello 	there	World		   ", "      Hello 	there	World"),
-        ("   		Hello 	there	World		   ", "      Hello 	there	World"),
-        ("	 	Hello 	there	World		   ", "    Hello 	there	World"),
-        ("	  	Hello 	there	World		   ", "      Hello 	there	World"),
-        ("	   	Hello 	there	World		   ", "      Hello 	there	World"),
+        (
+            "        Hello 	there	World		   ",
+            "        Hello 	there	World",
+        ),
+        (
+            " 		Hello 	there	World		   ",
+            "    Hello 	there	World",
+        ),
+        (
+            "  		Hello 	there	World		   ",
+            "      Hello 	there	World",
+        ),
+        (
+            "   		Hello 	there	World		   ",
+            "      Hello 	there	World",
+        ),
+        (
+            "	 	Hello 	there	World		   ",
+            "    Hello 	there	World",
+        ),
+        (
+            "	  	Hello 	there	World		   ",
+            "      Hello 	there	World",
+        ),
+        (
+            "	   	Hello 	there	World		   ",
+            "      Hello 	there	World",
+        ),
     ],
 )
 def test_given_space_tabs_combination_when_converting_with_2_spaces_per_tab_then_convert_correctly(

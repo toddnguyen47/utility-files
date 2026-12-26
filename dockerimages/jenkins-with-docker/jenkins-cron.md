@@ -141,4 +141,3 @@ To stop our docker container named `jenkins-docker`:
 ```bash
 docker stop jenkins-docker
 ```
-
